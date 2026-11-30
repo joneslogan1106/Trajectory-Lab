@@ -26,7 +26,7 @@ Use PCM WAV, 48 kHz. If a voice file is absent, the build still produces the pic
 
 ## 3D renderer
 
-`app/main.js` uses Three.js 0.170.0 and OrbitControls via jsDelivr ESM imports. The 3D vehicle is built as a real Three.js mesh assembly: orbiter fuselage, nose, cockpit glazing, delta wings, vertical stabilizer, thermal underside, External Tank, twin SRBs, main engine bells and OMS pods. It supports orbit/zoom camera controls, external/orbital/flight-deck camera presets, component inspection and exploded assembly view.
+`app/main.js` uses Three.js 0.170.0 and its bundled OrbitControls add-on. Both are loaded from the local `vendor/three/` directory; there is no CDN dependency for the 3D renderer. The 3D vehicle is built as a real Three.js mesh assembly: orbiter fuselage, nose, cockpit glazing, delta wings, vertical stabilizer, thermal underside, External Tank, twin SRBs, main engine bells and OMS pods. It supports orbit/zoom camera controls, external/orbital/flight-deck camera presets, component inspection and exploded assembly view.
 
 The first release uses procedural geometry rather than an imported engineering-grade CAD model. The Earth surface is a stylized generated texture, not a NASA Blue Marble texture. The visual vehicle is a representative Shuttle stack, not dimensionally certified CAD. Three.js is vendored into the repository by the first Actions build; the renderer then loads locally. The optional Google Fonts dependency has been removed so the core UI uses local system fonts.
 
@@ -36,9 +36,11 @@ The interface includes a live illustrative ascent telemetry demonstration. It is
 
 ## Local preview
 
-Because this uses browser ES modules, serve it over HTTP rather than opening `index.html` as `file://`. For local preview before the first GitHub Actions run, first vendor Three.js manually: `npm pack three@0.170.0 && mkdir -p vendor/three && tar -xzf three-0.170.0.tgz && cp -R package/build package/examples vendor/three/ && rm -rf package three-0.170.0.tgz`.
+Because this uses browser ES modules, serve it over HTTP rather than opening `index.html` as `file://`. For local preview before the first GitHub Actions run, run the setup script once. It downloads Three.js and places both the core module and OrbitControls in the exact paths referenced by the import map.
 
 ```bash
+chmod +x setup_local.sh
+./setup_local.sh
 python3 -m http.server 8000
 ```
 
